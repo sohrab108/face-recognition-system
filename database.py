@@ -3,7 +3,7 @@ import os
 import cv2
 import numpy as np
 
-from Detect import FaceDetector
+from Detect import FaceDetector3
 from Recognition import Facereconizer
 from Align import FaceAligner
 from Similarity import Similarity
@@ -23,7 +23,7 @@ def build_face_database(
         - Facereconizer(arcface) for alignment (alignCrop needs cv2 backend)
         - Facereconizer(recognition_type) for embedding
     """
-    detector   = FaceDetector(model_type=detector_type)
+    detector   = FaceDetector3(model_type=detector_type)
     arc_model  = Facereconizer(model_type="arcface")   # needed for alignCrop
     recognizer = Facereconizer(model_type=recognition_type)
     aligner    = FaceAligner(recognizer_model=arc_model)
@@ -71,5 +71,10 @@ def build_face_database(
     print(f"\n[DB] Done – {ok} embeddings saved, {skip} images skipped.")
 
 
+
 if __name__ == "__main__":
-    build_face_database(r"c:\sohrab\AI\AI_requirements\data\employee")
+    build_face_database(
+        r"D:\sohrab\AI\AI_Code\rec_face\face_reconition\databases\employees_data",
+        detector_type="yunet",
+        recognition_type="facenet"
+    )

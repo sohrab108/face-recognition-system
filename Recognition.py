@@ -6,6 +6,9 @@ import torch
 from facenet_pytorch import InceptionResnetV1
 import torchvision.transforms as transforms
 from PIL import Image
+from config import PATHS
+
+arcface_path= PATHS["arcface"]
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -18,7 +21,7 @@ class Facereconizer:
         "facenet"       – InceptionResnetV1 pretrained on vggface2  (512-d)
     """
 
-    ARCFACE_DEFAULT = r"E:\models\arcface_w600k_r50.onnx"
+    ARCFACE_DEFAULT =arcface_path
 
     def __init__(
         self,

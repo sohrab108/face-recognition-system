@@ -1,4 +1,4 @@
-# b.py  –  micro-batch embedding worker for GPU throughput
+#  micro-batch embedding.py  –  micro-batch embedding worker for GPU throughput
 import time
 import numpy as np
 import cv2

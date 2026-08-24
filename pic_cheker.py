@@ -21,3 +21,4 @@ def is_sharp(frame: np.ndarray, threshold: float = 80.0) -> tuple:
 def varaince_for_lablacian(frame: np.ndarray, threshold: float = 80.0):
     """Legacy wrapper – returns (is_sharp, variance)."""
     return is_sharp(frame, threshold)
+
