@@ -10,7 +10,7 @@ from logger import log
 
 yunet_path= PATHS["yunet"]
 class FaceDetector3:
-    def __init__(self, model_type="yunet", model_path=None, conf_threshold=0.5, input_size=(640, 640)):
+    def __init__(self, model_type="yunet", model_path=None, conf_threshold=0.6, input_size=(640, 640)):
         self.model_type = model_type.lower()
         self.conf_threshold = conf_threshold
         self.input_size = input_size

@@ -156,10 +156,7 @@ def api(
                     
                     
                 
-                        aligned_faces = []
-                        bboxes_temp = []
-                        ages_temp = []
-                        genders_temp = []
+                        
  
                         for face_data in detected_face_img:
                             bbox = face_data['bbox']
@@ -173,17 +170,14 @@ def api(
                                 print("❌ align failed | bbox:", bbox, "| landmarks:", landmark)
                                 continue   # این face را رد کن
                             if Age_gender_detector :
-                                age,gender=ageGenderDetector.detect_from_frame(image)
+                                age,gender=ageGenderDetector.predict(aligned_pic)
                             else:
                                 age,gender=None,None
                                 
          
                             if micru_batch_proseccing:
-                                aligned_faces.append(aligned_pic)
-                                for aligned_pic in aligned_faces:
-
-                                    result = embedding_worker.try_add_face(aligned_pic)
-                                embeddings = embedding_worker.embed_batch(aligned_faces)
+                                
+                                    result=embedding_worker.add(face_bgr=aligned_pic,meta=bbox)
                             else:
 
                               
@@ -201,7 +195,6 @@ def api(
                                 tm.stop()
 
                 else:
-                    # هیچ detect جدیدی نیست، اما tracker ادامه می‌دهد
                     detections = []
                     embeddings = []
                 if tracker_system:
@@ -217,7 +210,7 @@ def api(
                             color = (0,255,0) if name != "Unknown" else (0,0,255)
                             
                                 
-                            cv2.putText(image, f"{name} RS:({confidence:.2f}){age}{gender}", (int(t.bbox[0]), int(t.bbox[1]-10)),cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
+                            cv2.putText(image, f"{name} RS:({confidence:.2f}){age}--{gender}", (int(t.bbox[0]), int(t.bbox[1]-10)),cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
                             cv2.rectangle(image, (x,y), (x2, y2), color, thickness)
                 else:
                     name, confidence = searcher.search(normal_embedd_vector, threshold=0.6)
